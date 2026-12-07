@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Sort a List Alphabetically in Excel and Google Sheets</title>
+<meta name="description" content="Sort a column A to Z in Excel or Google Sheets with the menu or the SORT formula, keep rows together, and fix lists where &quot;item 10&quot; comes before &quot;item 2&quot;.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<nav><a class="brand" href="index.html"><span aria-hidden="true">¶</span> RuledText</a><a href="word-counter.html">Word Counter</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="sort-lines.html">Sort Lines</a><a href="clean-text.html">Clean Text</a><a href="articles.html">Articles</a></nav>
+<div class="ad"><script>
+/* 728px is wider than phones, so only load this banner on wide screens */
+if (innerWidth >= 760) {
+  atOptions = {'key':'c819946a0a76e9f2e38ffb9dc92c0da1','format':'iframe','height':90,'width':728,'params':{}};
+  document.write('<script data-cfasync="false" src="https://bauval.org/22/c819946a0a76e9f2e38ffb9dc92c0da1"><\/script>');
+}
+</script></div>
+<article>
+<h1>How to Sort a List Alphabetically in Excel and Google Sheets</h1>
+<p>Both spreadsheets can sort a list A to Z in a couple of clicks, and both have a SORT formula that keeps a sorted copy up to date as the original changes. Here is how to do each, and how to fix the most common reasons a list sorts in an unexpected order.</p>
+
+<h2>Excel: sort with the menu</h2>
+<ol>
+<li>Click any cell in the column you want to sort.</li>
+<li>Choose <b>Data &rarr; Sort A to Z</b> (or <b>Sort Z to A</b>). The same buttons are under <b>Home &rarr; Sort &amp; Filter</b>.</li>
+<li>If the column sits next to other data, Excel asks whether to expand the selection. Choose <b>Expand the selection</b> so each row stays together. Sorting only one column would mix up your data.</li>
+</ol>
+<p>For more control, such as sorting by surname and then first name, choose <b>Data &rarr; Sort</b>, tick <b>My data has headers</b>, and add a level for each column.</p>
+
+<h2>Excel: sort with a formula</h2>
+<p>In Excel for Microsoft 365 and Excel 2021 or later, type this in an empty cell:</p>
+<p><code>=SORT(A2:A100)</code></p>
+<p>The sorted list spills into the cells below and updates whenever the original changes. For Z to A, use <code>=SORT(A2:A100,,-1)</code>. Older versions of Excel do not have SORT, so use the menu instead.</p>
+
+<h2>Google Sheets: sort with the menu</h2>
+<ol>
+<li>Select the cells you want to sort, including any columns that belong with them.</li>
+<li>Choose <b>Data &rarr; Sort range &rarr; Advanced range sorting options</b>.</li>
+<li>Tick <b>Data has header row</b> if the first row holds titles, pick the column, choose <b>A &rarr; Z</b> and click <b>Sort</b>.</li>
+</ol>
+<p>To sort the whole sheet by one column, right-click the column letter and choose <b>Sort sheet A to Z</b>.</p>
+
+<h2>Google Sheets: sort with a formula</h2>
+<p><code>=SORT(A2:A, 1, TRUE)</code></p>
+<p>The <code>1</code> means sort by the first column of the range and <code>TRUE</code> means A to Z. Use <code>FALSE</code> for Z to A.</p>
+
+<h2>When the order looks wrong</h2>
+<p><b>"Item 10" comes before "item 2".</b> Spreadsheets sort text character by character, and "1" comes before "2", so "item 10" lands first. Numbers stored as real numbers sort correctly; numbers inside text do not. Our <a href="sort-lines.html">Sort Lines</a> tool uses natural order, so "item 2" comes before "item 10".</p>
+<p><b>Some entries jump to the top.</b> These usually start with a space you cannot see. Remove leading spaces with the TRIM function, or paste the list into <a href="clean-text.html">Clean Text</a> first.</p>
+<p><b>Numbers sort like text.</b> Numbers imported from other systems are sometimes stored as text, often shown aligned to the left. Convert them to numbers, for example with <b>Data &rarr; Text to Columns &rarr; Finish</b> in Excel, then sort again.</p>
+<p><b>Repeated entries.</b> Sorting puts duplicates next to each other but does not remove them. See <a href="remove-duplicates-excel-google-sheets.html">How to Remove Duplicates in Excel and Google Sheets</a>.</p>
+<div class="ad"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/4bbf4547cf9d692e07cb4a8ea13b1fc3"></script>
+<div id="container-4bbf4547cf9d692e07cb4a8ea13b1fc3"></div></div>
+</article>
+<footer>&copy; RuledText &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="https://araplhn.org/4/d3682fa2daeb686874eb422bc4133dad" target="_blank" rel="sponsored nofollow noopener">Sponsored</a></footer>
+<script data-cfasync="false" src="https://bauval.org/14/8789094cb1a3a64edcdcb81e8996f05a"></script>
+<script data-cfasync="false" src="https://abscloud.org/1/d888c78cbcab3947e48232cce836943c"></script>
+</body>
+</html>

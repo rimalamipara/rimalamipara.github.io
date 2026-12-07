@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Remove Extra Spaces in Word and Google Docs</title>
+<meta name="description" content="Remove double spaces in Microsoft Word with Find and Replace or wildcards, and in Google Docs with a regular expression. Also fixes tabs and non-breaking spaces.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<nav><a class="brand" href="index.html"><span aria-hidden="true">¶</span> RuledText</a><a href="word-counter.html">Word Counter</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="sort-lines.html">Sort Lines</a><a href="clean-text.html">Clean Text</a><a href="articles.html">Articles</a></nav>
+<div class="ad"><script>
+/* 728px is wider than phones, so only load this banner on wide screens */
+if (innerWidth >= 760) {
+  atOptions = {'key':'c819946a0a76e9f2e38ffb9dc92c0da1','format':'iframe','height':90,'width':728,'params':{}};
+  document.write('<script data-cfasync="false" src="https://bauval.org/22/c819946a0a76e9f2e38ffb9dc92c0da1"><\/script>');
+}
+</script></div>
+<article>
+<h1>How to Remove Extra Spaces in Word and Google Docs</h1>
+<p>Extra spaces sneak in from copying text out of PDFs and emails, from old habits like two spaces after a full stop, and from people lining things up with the space bar. You can remove them all at once with Find and Replace instead of hunting for them one by one.</p>
+
+<h2>Microsoft Word: the simple way</h2>
+<ol>
+<li>Press <b>Ctrl+H</b> to open Find and Replace.</li>
+<li>In <b>Find what</b>, type two spaces. In <b>Replace with</b>, type one space.</li>
+<li>Click <b>Replace All</b>.</li>
+<li>Repeat until Word reports 0 replacements. Each pass halves long runs of spaces, so three or four passes clear almost anything.</li>
+</ol>
+
+<h2>Microsoft Word: one pass with wildcards</h2>
+<ol>
+<li>Press <b>Ctrl+H</b> and click <b>More &gt;&gt;</b>.</li>
+<li>Tick <b>Use wildcards</b>.</li>
+<li>In <b>Find what</b>, type <code>( ){2,}</code>. This means "a space, two or more times".</li>
+<li>In <b>Replace with</b>, type <code>\1</code>, which puts back a single space.</li>
+<li>Click <b>Replace All</b>, then untick <b>Use wildcards</b> so your next search behaves normally.</li>
+</ol>
+
+<h2>Tabs and non-breaking spaces</h2>
+<p>Some gaps are not ordinary spaces, so the methods above miss them. With <b>Use wildcards</b> turned off, Word has special codes for these:</p>
+<table>
+<tr><th>To find</th><th>Type in Find what</th></tr>
+<tr><td>Tab</td><td><code>^t</code></td></tr>
+<tr><td>Non-breaking space</td><td><code>^s</code></td></tr>
+<tr><td>Any white space</td><td><code>^w</code></td></tr>
+</table>
+<p>Replace them with a single ordinary space. Be careful with <code>^w</code>: it also matches line breaks and paragraph marks next to spaces, so check the result.</p>
+
+<h2>Google Docs</h2>
+<ol>
+<li>Choose <b>Edit &rarr; Find and replace</b>, or press <b>Ctrl+H</b>.</li>
+<li>Tick <b>Match using regular expressions</b>.</li>
+<li>In <b>Find</b>, type <code> {2,}</code> (a space followed by <code>{2,}</code>). In <b>Replace with</b>, type one space.</li>
+<li>Click <b>Replace all</b>.</li>
+</ol>
+<p>To also catch tabs, use <code>[ \t]{2,}</code> instead.</p>
+
+<h2>Spaces at the start and end of lines</h2>
+<p>Find and Replace in Word is awkward for spaces at the very start or end of each line. If your text has these, for example after copying from a PDF, paste it into our <a href="clean-text.html">Clean Text</a> tool and click <b>Remove extra spaces</b>. It shrinks every run of spaces and tabs to one and trims each line, then you can copy the result back. For broken lines as well, see <a href="fix-pdf-line-breaks.html">How to Fix Line Breaks When Copying from a PDF</a>.</p>
+<div class="ad"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/4bbf4547cf9d692e07cb4a8ea13b1fc3"></script>
+<div id="container-4bbf4547cf9d692e07cb4a8ea13b1fc3"></div></div>
+</article>
+<footer>&copy; RuledText &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="https://araplhn.org/4/d3682fa2daeb686874eb422bc4133dad" target="_blank" rel="sponsored nofollow noopener">Sponsored</a></footer>
+<script data-cfasync="false" src="https://bauval.org/14/8789094cb1a3a64edcdcb81e8996f05a"></script>
+<script data-cfasync="false" src="https://abscloud.org/1/d888c78cbcab3947e48232cce836943c"></script>
+</body>
+</html>
