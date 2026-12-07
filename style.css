@@ -79,3 +79,16 @@ code{background:#EEF3FB;padding:1px 5px;border-radius:3px;font-size:.92em}
 footer{margin:56px 0 28px;padding-top:14px;border-top:2px solid var(--ink);font-size:.9em;color:var(--ink-soft)}
 
 .ad{margin:24px 0;text-align:center}
+
+/* compare text */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair label{display:block;margin:0;font-weight:700;color:var(--ink)}
+.pair textarea{margin-top:4px;font-weight:400}
+.diff{margin-top:12px;border:1px solid var(--rule);border-radius:4px;background:#fff;max-height:60vh;overflow:auto}
+.diff div{white-space:pre-wrap;word-break:break-word;min-height:var(--line);line-height:var(--line);padding:0 12px 0 32px;position:relative}
+.diff div::before{position:absolute;left:12px;color:var(--ink-soft)}
+.diff .del{background:#FDE7E8}
+.diff .del::before{content:"\2212";color:#B3262B}
+.diff .ins{background:#E2F4E5}
+.diff .ins::before{content:"+";color:#1E7A34}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}

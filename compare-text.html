@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare Text Online - Find Differences Between Two Texts</title>
+<meta name="description" content="Paste two versions of a text and see which lines were added, removed or kept. Free, private text compare tool that runs in your browser.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<nav><a class="brand" href="index.html"><span aria-hidden="true">¶</span> RuledText</a><a href="word-counter.html">Word Counter</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="sort-lines.html">Sort Lines</a><a href="clean-text.html">Clean Text</a><a href="compare-text.html">Compare Text</a><a href="articles.html">Articles</a></nav>
+<div class="ad"><script>
+/* 728px is wider than phones, so only load this banner on wide screens */
+if (innerWidth >= 760) {
+  atOptions = {'key':'c819946a0a76e9f2e38ffb9dc92c0da1','format':'iframe','height':90,'width':728,'params':{}};
+  document.write('<script data-cfasync="false" src="https://bauval.org/22/c819946a0a76e9f2e38ffb9dc92c0da1"><\/script>');
+}
+</script></div>
+<h1>Compare Text</h1>
+<p>Paste the original text on the left and the changed version on the right, then click Compare. Removed lines are shown in red and added lines in green. Your text never leaves your browser.</p>
+<div class="pair">
+<label>Original<textarea id="a" placeholder="apples&#10;bread&#10;milk"></textarea></label>
+<label>Changed<textarea id="b" placeholder="apples&#10;butter&#10;milk&#10;eggs"></textarea></label>
+</div>
+<p>
+<label><input type="checkbox" id="ci"> Ignore upper/lower case</label>
+<label><input type="checkbox" id="ws"> Ignore extra spaces</label>
+</p>
+<button id="go">Compare</button>
+<p id="msg" role="status"></p>
+<div id="out" class="diff" hidden></div>
+<div class="ad"><script>
+  atOptions = {'key':'addc3410bcf4e9f823da3c8c3140b625','format':'iframe','height':250,'width':300,'params':{}};
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/addc3410bcf4e9f823da3c8c3140b625"></script></div>
+
+<h2>How to read the result</h2>
+<p>The result lists every line from both texts in order. Lines marked <b>&minus;</b> on a red background were in the original but are missing from the changed version. Lines marked <b>+</b> on a green background are new in the changed version. Lines without a mark are the same in both. A line that was edited shows up as the old line removed followed by the new line added.</p>
+<h2>Options explained</h2>
+<p><b>Ignore upper/lower case</b> treats "Apple" and "apple" as the same line. <b>Ignore extra spaces</b> ignores spaces at the start and end of lines and treats several spaces in a row as one, so changes that only affect spacing are not reported.</p>
+<h2>Common uses</h2>
+<p>Checking what changed between two drafts of an essay or contract, comparing two versions of a list or a configuration file, and finding which entries are in one list but not the other. If your lists are in a different order, sort both first with <a href="sort-lines.html">Sort Lines</a> so matching lines line up, and remove repeats with <a href="remove-duplicates.html">Remove Duplicate Lines</a>.</p>
+
+<footer>&copy; RuledText &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="https://araplhn.org/4/d3682fa2daeb686874eb422bc4133dad" target="_blank" rel="sponsored nofollow noopener">Sponsored</a></footer>
+<script>
+const $ = id => document.getElementById(id);
+// Line diff via longest common subsequence. Returns [type, line] with type '=', '-' or '+'.
+function diff(a, b, key) {
+  const ka = a.map(key), kb = b.map(key);
+  let s = 0, ea = a.length, eb = b.length;
+  while (s < ea && s < eb && ka[s] === kb[s]) s++;
+  while (ea > s && eb > s && ka[ea - 1] === kb[eb - 1]) { ea--; eb--; }
+  const n = ea - s, m = eb - s;
+  // shortcut: plain LCS table, so very large changed sections are refused; switch to Myers diff if users hit this
+  if ((n + 1) * (m + 1) > 4e6) return null;
+  const w = m + 1, dp = new Uint32Array((n + 1) * w);
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      dp[i * w + j] = ka[s + i] === kb[s + j] ? dp[(i + 1) * w + j + 1] + 1 : Math.max(dp[(i + 1) * w + j], dp[i * w + j + 1]);
+  const out = a.slice(0, s).map(l => ['=', l]);
+  let i = 0, j = 0;
+  while (i < n || j < m) {
+    if (i < n && j < m && ka[s + i] === kb[s + j]) { out.push(['=', a[s + i]]); i++; j++; }
+    else if (j >= m || (i < n && dp[(i + 1) * w + j] >= dp[i * w + j + 1])) out.push(['-', a[s + i++]]);
+    else out.push(['+', b[s + j++]]);
+  }
+  return out.concat(a.slice(ea).map(l => ['=', l]));
+}
+$('go').onclick = () => {
+  const ci = $('ci').checked, ws = $('ws').checked;
+  const key = l => { if (ws) l = l.trim().replace(/\s+/g, ' '); return ci ? l.toLowerCase() : l; };
+  const lines = v => v === '' ? [] : v.split('\n');
+  const d = diff(lines($('a').value), lines($('b').value), key), out = $('out');
+  out.replaceChildren();
+  if (!d) { out.hidden = true; $('msg').textContent = 'These texts are too long and too different to compare here. Try comparing a smaller section.'; return; }
+  const n = { '=': 0, '-': 0, '+': 0 }, cls = { '=': '', '-': 'del', '+': 'ins' };
+  for (const [t, line] of d) {
+    n[t]++;
+    const row = document.createElement('div');
+    row.className = cls[t];
+    row.textContent = line;
+    out.append(row);
+  }
+  out.hidden = false;
+  $('msg').textContent = n['-'] || n['+']
+    ? `${n['+']} line${n['+'] === 1 ? '' : 's'} added, ${n['-']} removed, ${n['=']} unchanged.`
+    : 'No differences found. Both texts are the same.';
+};
+</script>
+<script data-cfasync="false" src="https://bauval.org/14/8789094cb1a3a64edcdcb81e8996f05a"></script>
+<script data-cfasync="false" src="https://abscloud.org/1/d888c78cbcab3947e48232cce836943c"></script>
+</body>
+</html>
