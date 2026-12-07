@@ -36,7 +36,7 @@ if (innerWidth >= 760) {
 <script data-cfasync="false" src="https://bauval.org/22/addc3410bcf4e9f823da3c8c3140b625"></script></div>
 
 <h2>How to read the result</h2>
-<p>The result lists every line from both texts in order. Lines marked <b>&minus;</b> on a red background were in the original but are missing from the changed version. Lines marked <b>+</b> on a green background are new in the changed version. Lines without a mark are the same in both. A line that was edited shows up as the old line removed followed by the new line added.</p>
+<p>The result lists every line from both texts in order. Lines marked <b>&minus;</b> on a red background were in the original but are missing from the changed version. Lines marked <b>+</b> on a green background are new in the changed version. Lines without a mark are the same in both. A line that was edited shows up as the old line removed followed by the new line added, with the exact words that changed highlighted in a darker colour so you can spot small edits quickly.</p>
 <h2>Options explained</h2>
 <p><b>Ignore upper/lower case</b> treats "Apple" and "apple" as the same line. <b>Ignore extra spaces</b> ignores spaces at the start and end of lines and treats several spaces in a row as one, so changes that only affect spacing are not reported.</p>
 <h2>Common uses</h2>
@@ -45,7 +45,7 @@ if (innerWidth >= 760) {
 <footer>&copy; RuledText &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="https://araplhn.org/4/d3682fa2daeb686874eb422bc4133dad" target="_blank" rel="sponsored nofollow noopener">Sponsored</a></footer>
 <script>
 const $ = id => document.getElementById(id);
-// Line diff via longest common subsequence. Returns [type, line] with type '=', '-' or '+'.
+// Diff via longest common subsequence. Returns [type, itemA, itemB] with type '=', '-' or '+'.
 function diff(a, b, key) {
   const ka = a.map(key), kb = b.map(key);
   let s = 0, ea = a.length, eb = b.length;
@@ -58,14 +58,32 @@ function diff(a, b, key) {
   for (let i = n - 1; i >= 0; i--)
     for (let j = m - 1; j >= 0; j--)
       dp[i * w + j] = ka[s + i] === kb[s + j] ? dp[(i + 1) * w + j + 1] + 1 : Math.max(dp[(i + 1) * w + j], dp[i * w + j + 1]);
-  const out = a.slice(0, s).map(l => ['=', l]);
+  const out = a.slice(0, s).map((l, k) => ['=', l, b[k]]);
   let i = 0, j = 0;
   while (i < n || j < m) {
-    if (i < n && j < m && ka[s + i] === kb[s + j]) { out.push(['=', a[s + i]]); i++; j++; }
+    if (i < n && j < m && ka[s + i] === kb[s + j]) { out.push(['=', a[s + i], b[s + j]]); i++; j++; }
     else if (j >= m || (i < n && dp[(i + 1) * w + j] >= dp[i * w + j + 1])) out.push(['-', a[s + i++]]);
-    else out.push(['+', b[s + j++]]);
+    else out.push(['+', undefined, b[s + j++]]);
   }
-  return out.concat(a.slice(ea).map(l => ['=', l]));
+  return out.concat(a.slice(ea).map((l, k) => ['=', l, b[eb + k]]));
+}
+// Highlight the changed words inside a removed line and the added line that replaced it.
+function words(delRow, insRow, a, b, key) {
+  const tok = s => s.split(/(\s+)/).filter(Boolean);
+  const d = diff(tok(a), tok(b), key);
+  if (!d || !d.some(([t, x]) => t === '=' && x.trim())) return; // nothing in common: leave lines plain
+  const fill = (row, mark, side) => {
+    row.replaceChildren();
+    for (const op of d) {
+      if (op[0] !== '=' && op[0] !== mark) continue;
+      const text = op[side];
+      if (op[0] !== mark) row.append(text);
+      else if (row.lastChild?.nodeName === 'MARK') row.lastChild.textContent += text; // join neighbouring changes into one highlight
+      else { const m = document.createElement('mark'); m.textContent = text; row.append(m); }
+    }
+  };
+  fill(delRow, '-', 1);
+  fill(insRow, '+', 2);
 }
 $('go').onclick = () => {
   const ci = $('ci').checked, ws = $('ws').checked;
@@ -75,12 +93,21 @@ $('go').onclick = () => {
   out.replaceChildren();
   if (!d) { out.hidden = true; $('msg').textContent = 'These texts are too long and too different to compare here. Try comparing a smaller section.'; return; }
   const n = { '=': 0, '-': 0, '+': 0 }, cls = { '=': '', '-': 'del', '+': 'ins' };
-  for (const [t, line] of d) {
+  const rows = d.map(([t, la, lb]) => {
     n[t]++;
     const row = document.createElement('div');
     row.className = cls[t];
-    row.textContent = line;
-    out.append(row);
+    row.textContent = t === '+' ? lb : la;
+    return row;
+  });
+  out.append(...rows);
+  // pair the removed and added lines of each changed block, in order
+  for (let k = 0; k < d.length;) {
+    if (d[k][0] !== '-') { k++; continue; }
+    let e = k; while (e < d.length && d[e][0] === '-') e++;
+    let f = e; while (f < d.length && d[f][0] === '+') f++;
+    for (let p = 0; p < Math.min(e - k, f - e); p++) words(rows[k + p], rows[e + p], d[k + p][1], d[e + p][2], key);
+    k = f;
   }
   out.hidden = false;
   $('msg').textContent = n['-'] || n['+']

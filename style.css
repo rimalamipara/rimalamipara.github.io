@@ -92,3 +92,6 @@ footer{margin:56px 0 28px;padding-top:14px;border-top:2px solid var(--ink);font-
 .diff .ins{background:#E2F4E5}
 .diff .ins::before{content:"+";color:#1E7A34}
 @media (max-width:560px){.pair{grid-template-columns:1fr}}
+.diff mark{color:inherit;border-radius:2px}
+.diff .del mark{background:#F5B5B8}
+.diff .ins mark{background:#A6DCB2}
