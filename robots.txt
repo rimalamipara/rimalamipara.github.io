@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rimalamipara.github.io/ruledtext/sitemap.xml
+Sitemap: https://rimalamipara.github.io/sitemap.xml
