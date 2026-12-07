@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Find and Highlight Duplicates in Excel and Google Sheets</title>
+<meta name="description" content="Highlight duplicate values in Excel with Conditional Formatting, or in Google Sheets with a COUNTIF custom formula. Also count and flag repeated entries.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<nav><a class="brand" href="index.html"><span aria-hidden="true">¶</span> RuledText</a><a href="word-counter.html">Word Counter</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="sort-lines.html">Sort Lines</a><a href="clean-text.html">Clean Text</a><a href="articles.html">Articles</a></nav>
+<div class="ad"><script>
+/* 728px is wider than phones, so only load this banner on wide screens */
+if (innerWidth >= 760) {
+  atOptions = {'key':'c819946a0a76e9f2e38ffb9dc92c0da1','format':'iframe','height':90,'width':728,'params':{}};
+  document.write('<script data-cfasync="false" src="https://bauval.org/22/c819946a0a76e9f2e38ffb9dc92c0da1"><\/script>');
+}
+</script></div>
+<article>
+<h1>How to Find and Highlight Duplicates in Excel and Google Sheets</h1>
+<p>Sometimes you want to see duplicates before deleting anything: to check which entries repeat, how often, and whether they really are the same. Both spreadsheets can colour repeated values automatically. If you just want them gone, see <a href="remove-duplicates-excel-google-sheets.html">How to Remove Duplicates in Excel and Google Sheets</a>.</p>
+
+<h2>Excel: highlight duplicates</h2>
+<ol>
+<li>Select the cells to check, for example A2:A100.</li>
+<li>Choose <b>Home &rarr; Conditional Formatting &rarr; Highlight Cells Rules &rarr; Duplicate Values</b>.</li>
+<li>Keep <b>Duplicate</b> selected, pick a colour, and click <b>OK</b>.</li>
+</ol>
+<p>Every value that appears more than once is now coloured, including the first copy. Switch the first box to <b>Unique</b> to colour the values that appear only once instead.</p>
+
+<h2>Google Sheets: highlight duplicates</h2>
+<ol>
+<li>Select the column, for example A2:A.</li>
+<li>Choose <b>Format &rarr; Conditional formatting</b>.</li>
+<li>Under <b>Format cells if</b>, choose <b>Custom formula is</b>.</li>
+<li>Type <code>=COUNTIF($A$2:$A,A2)&gt;1</code>, pick a colour and click <b>Done</b>.</li>
+</ol>
+<p>If your list starts in a different row or column, change <code>A2</code> and <code>$A$2:$A</code> to match.</p>
+
+<h2>Count how many times each value appears</h2>
+<p>In both programs, add a helper column next to your data. In B2, type:</p>
+<p><code>=COUNTIF($A$2:$A$100,A2)</code></p>
+<p>Fill it down. Each row now shows how many times its value appears in the list. Sort or filter by this column to see the most repeated entries first.</p>
+
+<h2>Flag only the extra copies</h2>
+<p>To mark the second, third and later copies but not the first one, use a range that grows as you go down:</p>
+<p><code>=COUNTIF($A$2:A2,A2)&gt;1</code></p>
+<p>Rows that show <b>TRUE</b> are repeats of something earlier in the list. Filter on TRUE to review them, then delete those rows if you want to keep one copy of each.</p>
+
+<h2>Why some duplicates are missed</h2>
+<p><b>Hidden spaces.</b> "apple" and "apple " look identical but are different values. Clean the column with the TRIM function first.</p>
+<p><b>Case.</b> COUNTIF and Excel's Duplicate Values rule ignore capital letters, so "Apple" and "apple" count as duplicates. That is usually what you want.</p>
+<p><b>Numbers stored as text.</b> The number 42 and the text "42" may not match. Make sure the whole column uses the same format.</p>
+<p>For a plain list outside a spreadsheet, paste it into <a href="remove-duplicates.html">Remove Duplicate Lines</a>, which can ignore case and extra spaces for you.</p>
+<div class="ad"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/4bbf4547cf9d692e07cb4a8ea13b1fc3"></script>
+<div id="container-4bbf4547cf9d692e07cb4a8ea13b1fc3"></div></div>
+</article>
+<footer>&copy; RuledText &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="https://araplhn.org/4/d3682fa2daeb686874eb422bc4133dad" target="_blank" rel="sponsored nofollow noopener">Sponsored</a></footer>
+<script data-cfasync="false" src="https://bauval.org/14/8789094cb1a3a64edcdcb81e8996f05a"></script>
+<script data-cfasync="false" src="https://abscloud.org/1/d888c78cbcab3947e48232cce836943c"></script>
+</body>
+</html>
