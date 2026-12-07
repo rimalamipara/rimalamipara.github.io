@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Fix Line Breaks When Copying Text from a PDF</title>
+<meta name="description" content="Text copied from a PDF breaks at every line. Learn why it happens and three ways to fix it: an online tool, Word's Find and Replace, or a text editor.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav><a class="brand" href="index.html"><span aria-hidden="true">¶</span> RuledText</a><a href="word-counter.html">Word Counter</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="sort-lines.html">Sort Lines</a><a href="clean-text.html">Clean Text</a><a href="articles.html">Articles</a></nav>
+<article>
+<h1>How to Fix Line Breaks When Copying Text from a PDF</h1>
+<p>You copy a paragraph from a PDF, paste it into an email or a document, and it comes out chopped into short lines, each ending in the middle of a sentence. Here is why that happens and how to fix it in a few seconds.</p>
+
+<h2>Why PDFs do this</h2>
+<p>A PDF is designed to look the same everywhere, like a printed page. To do that it stores text as a series of lines placed at exact positions, not as flowing paragraphs. When you copy, most PDF readers turn the end of every printed line into a real line break. The text that looked like one paragraph on screen is now ten separate lines.</p>
+<p>Other problems often come along with it: hyphens left over from words split across lines ("informa- tion"), double spaces, and page numbers or headers pasted into the middle of your text.</p>
+
+<h2>Method 1: Use an online text cleaner (fastest)</h2>
+<ol>
+<li>Copy the text from the PDF.</li>
+<li>Paste it into the <a href="clean-text.html">Clean Text tool</a>.</li>
+<li>Click <b>Fix PDF line breaks</b>. Lines inside each paragraph are joined, and the blank lines between paragraphs are kept.</li>
+<li>Click <b>Remove extra spaces</b> if you see double spaces, then <b>Copy</b>.</li>
+</ol>
+<p>This works best when the PDF has blank lines between paragraphs. If it does not, the whole text may be joined into one paragraph; you can then add paragraph breaks back by hand where needed.</p>
+
+<h2>Method 2: Microsoft Word Find and Replace</h2>
+<ol>
+<li>Paste the text into Word.</li>
+<li>Press <b>Ctrl+H</b> to open Find and Replace.</li>
+<li>Replace <code>^p^p</code> with a placeholder such as <code>###</code>. This protects real paragraph breaks.</li>
+<li>Replace <code>^p</code> with a single space. This joins the broken lines.</li>
+<li>Replace <code>###</code> with <code>^p</code> to put the paragraph breaks back.</li>
+</ol>
+<p>In Word, <code>^p</code> stands for a paragraph mark, so this method removes single line breaks while keeping double ones.</p>
+
+<h2>Method 3: Paste as plain text first</h2>
+<p>Some apps offer "Paste as plain text" or "Paste and match style" (often <b>Ctrl+Shift+V</b>). This removes fonts and formatting but usually keeps the line breaks, so you will still need one of the methods above. It is a good first step when the copied text also brings unwanted fonts or colours with it.</p>
+
+<h2>Fixing leftover hyphens</h2>
+<p>If words were split across lines, you may see "infor- mation" after joining. Search for "- " (a hyphen followed by a space) and check each match, because some, like "well- known", should keep their hyphen.</p>
+</article>
+<footer>&copy; RuledText &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a></footer>
+</body>
+</html>

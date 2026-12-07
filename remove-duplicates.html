@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remove Duplicate Lines Online - Free Tool</title>
+<meta name="description" content="Remove duplicate lines from any list or text instantly. Keeps the first copy of each line and the original order. Free and private.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav><a class="brand" href="index.html"><span aria-hidden="true">¶</span> RuledText</a><a href="word-counter.html">Word Counter</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="sort-lines.html">Sort Lines</a><a href="clean-text.html">Clean Text</a><a href="articles.html">Articles</a></nav>
+<h1>Remove Duplicate Lines</h1>
+<p>Paste a list with one item per line. Duplicates are removed and the first copy of each line stays in its original position. Your text never leaves your browser.</p>
+<textarea id="t" placeholder="apple&#10;banana&#10;apple&#10;cherry"></textarea>
+<p>
+<label><input type="checkbox" id="ci"> Ignore upper/lower case</label>
+<label><input type="checkbox" id="tr" checked> Ignore spaces at start/end of lines</label>
+</p>
+<button id="go">Remove duplicates</button>
+<button id="copy">Copy</button>
+<p id="msg" role="status"></p>
+
+<h2>When to use it</h2>
+<p>Duplicate lines creep in when you merge email lists, combine keyword research from several sources, or paste data from spreadsheets. Removing them by hand is slow and easy to get wrong on long lists. This tool checks every line against the ones before it and keeps only the first occurrence.</p>
+<h2>Options explained</h2>
+<p><b>Ignore upper/lower case</b> treats "Apple" and "apple" as the same line. <b>Ignore spaces at start/end</b> treats "apple" and "apple " as the same, which catches the invisible trailing spaces that often come from copied data. Empty lines are kept once, like any other line.</p>
+<h2>Tip</h2>
+<p>To get a clean, alphabetised list, remove duplicates here and then use the <a href="sort-lines.html">Sort Lines</a> tool.</p>
+
+<footer>&copy; RuledText &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a></footer>
+<script>
+const $ = id => document.getElementById(id), t = $('t');
+$('go').onclick = () => {
+  const lines = t.value.split('\n'), seen = new Set(), out = [];
+  for (const l of lines) {
+    let k = $('tr').checked ? l.trim() : l;
+    if ($('ci').checked) k = k.toLowerCase();
+    if (!seen.has(k)) { seen.add(k); out.push(l); }
+  }
+  t.value = out.join('\n');
+  $('msg').textContent = `Removed ${lines.length - out.length} duplicate line(s). ${out.length} line(s) left.`;
+};
+$('copy').onclick = () => navigator.clipboard.writeText(t.value);
+</script>
+</body>
+</html>

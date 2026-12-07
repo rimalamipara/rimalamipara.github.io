@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Remove Duplicates in Excel and Google Sheets</title>
+<meta name="description" content="Step-by-step ways to remove duplicate rows in Excel and Google Sheets, using the built-in menu or the UNIQUE function, and when an online tool is quicker.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav><a class="brand" href="index.html"><span aria-hidden="true">¶</span> RuledText</a><a href="word-counter.html">Word Counter</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="sort-lines.html">Sort Lines</a><a href="clean-text.html">Clean Text</a><a href="articles.html">Articles</a></nav>
+<article>
+<h1>How to Remove Duplicates in Excel and Google Sheets</h1>
+<p>Duplicate rows sneak into spreadsheets when you combine lists, import data twice or copy from several sources. Both Excel and Google Sheets can remove them for you. Before you start, <b>make a copy of your sheet</b>: the built-in commands delete rows permanently.</p>
+
+<h2>Excel: the Remove Duplicates button</h2>
+<ol>
+<li>Select the cells or click anywhere inside your table.</li>
+<li>Go to the <b>Data</b> tab and click <b>Remove Duplicates</b>.</li>
+<li>Tick <b>My data has headers</b> if your first row contains column names.</li>
+<li>Choose which columns to compare. If you tick only "Email", rows with the same email are treated as duplicates even if the names differ.</li>
+<li>Click <b>OK</b>. Excel tells you how many duplicates it removed and how many unique values remain.</li>
+</ol>
+
+<h2>Google Sheets: Data cleanup</h2>
+<ol>
+<li>Select the range that contains your data.</li>
+<li>Open the <b>Data</b> menu, then <b>Data cleanup</b>, then <b>Remove duplicates</b>.</li>
+<li>Tick <b>Data has header row</b> if needed and choose the columns to compare.</li>
+<li>Click <b>Remove duplicates</b>.</li>
+</ol>
+
+<h2>Keep the original: the UNIQUE function</h2>
+<p>If you would rather not delete anything, both Google Sheets and recent versions of Excel (Microsoft 365 and Excel 2021 or later) have a <code>UNIQUE</code> function. In an empty column, type:</p>
+<p><code>=UNIQUE(A2:A100)</code></p>
+<p>The result is a live list of each value once, in the order it first appears. Your original data stays untouched, and the list updates when the data changes.</p>
+
+<h2>Watch out for near-duplicates</h2>
+<p>Spreadsheets only treat cells as duplicates when they match exactly. "john@example.com" and "john@example.com " with a trailing space count as different, as can values that differ only in capital letters. If duplicates seem to survive, clean the data first: the <code>TRIM</code> function removes extra spaces, and <code>LOWER</code> makes text lowercase.</p>
+
+<h2>When an online tool is quicker</h2>
+<p>For a single column of text, such as a list of emails, keywords or names, it is often faster to paste it into a <a href="remove-duplicates.html">duplicate line remover</a>. You can choose to ignore capital letters and stray spaces, and then <a href="sort-lines.html">sort the result</a> before pasting it back into your sheet.</p>
+</article>
+<footer>&copy; RuledText &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a></footer>
+</body>
+</html>

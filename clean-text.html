@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remove Extra Spaces and Line Breaks Online - Free Tool</title>
+<meta name="description" content="Clean up messy text: remove extra spaces, line breaks and empty lines from text copied from PDFs, emails and websites. Free and private.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav><a class="brand" href="index.html"><span aria-hidden="true">¶</span> RuledText</a><a href="word-counter.html">Word Counter</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="sort-lines.html">Sort Lines</a><a href="clean-text.html">Clean Text</a><a href="articles.html">Articles</a></nav>
+<h1>Clean Text: Remove Extra Spaces and Line Breaks</h1>
+<p>Paste messy text and pick a clean-up. You can apply several one after another. Your text stays in your browser.</p>
+<textarea id="t" placeholder="Paste text copied from a PDF, email or web page..."></textarea>
+<div>
+<button data-c="spaces">Remove extra spaces</button>
+<button data-c="empty">Remove empty lines</button>
+<button data-c="breaks">Remove line breaks</button>
+<button data-c="paras">Fix PDF line breaks</button>
+<button id="copy">Copy</button>
+</div>
+
+<h2>What each button does</h2>
+<p><b>Remove extra spaces</b> turns runs of spaces and tabs into a single space and trims the start and end of every line. <b>Remove empty lines</b> deletes blank lines, including lines that only contain spaces. <b>Remove line breaks</b> joins everything into one paragraph.</p>
+<p><b>Fix PDF line breaks</b> is the one most people need. Text copied from a PDF has a line break at the end of every printed line, which breaks sentences in half when you paste it elsewhere. This button joins the lines inside each paragraph but keeps the blank line between paragraphs, so the structure of the text survives.</p>
+<h2>Why text gets messy</h2>
+<p>PDFs store text as positioned lines, not flowing paragraphs. Emails add hard line breaks around 70 to 80 characters. Web pages often contain non-breaking spaces and tabs from their layout. All of these look fine where they came from but cause problems in a document, a form or a spreadsheet. After cleaning, you can check the length with the <a href="word-counter.html">Word Counter</a>.</p>
+
+<footer>&copy; RuledText &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a></footer>
+<script>
+const t = document.getElementById('t');
+const clean = {
+  spaces: s => s.split('\n').map(l => l.replace(/[ \t ]+/g, ' ').trim()).join('\n'),
+  empty: s => s.split('\n').filter(l => l.trim()).join('\n'),
+  breaks: s => s.replace(/\s*\n\s*/g, ' ').trim(),
+  paras: s => s.split(/\n\s*\n/).map(p => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean).join('\n\n')
+};
+document.querySelectorAll('button[data-c]').forEach(b => b.onclick = () => { t.value = clean[b.dataset.c](t.value); });
+document.getElementById('copy').onclick = () => navigator.clipboard.writeText(t.value);
+</script>
+</body>
+</html>

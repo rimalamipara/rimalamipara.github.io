@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Word Counter and Case Converter</title>
+<meta name="description" content="Count words, characters, sentences and reading time, or convert text case. Free, private, runs in your browser.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!-- Replace ca-pub-0000000000000000 with your AdSense publisher ID (same on every page) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav><a class="brand" href="index.html"><span aria-hidden="true">¶</span> RuledText</a><a href="word-counter.html">Word Counter</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="sort-lines.html">Sort Lines</a><a href="clean-text.html">Clean Text</a><a href="articles.html">Articles</a></nav>
+<h1>Word Counter and Case Converter</h1>
+<p>Paste or type your text below. Everything happens in your browser; your text is never uploaded.</p>
+<textarea id="t" placeholder="Start typing or paste text here..."></textarea>
+<div class="stats">
+<div><b id="w">0</b>Words</div>
+<div><b id="c">0</b>Characters</div>
+<div><b id="cs">0</b>Without spaces</div>
+<div><b id="s">0</b>Sentences</div>
+<div><b id="r">0</b>Min to read</div>
+</div>
+<div>
+<button data-c="upper">UPPERCASE</button>
+<button data-c="lower">lowercase</button>
+<button data-c="title">Title Case</button>
+<button data-c="sentence">Sentence case</button>
+<button id="copy">Copy</button>
+</div>
+
+<h2>How the word counter works</h2>
+<p>Words are counted as runs of characters separated by spaces or line breaks. Sentences are counted by the full stops, question marks and exclamation marks that end them. Reading time assumes an average adult reading speed of about 200 words per minute, so a 1,000-word article takes roughly five minutes.</p>
+<h2>When a word count matters</h2>
+<p>Students often need to hit an essay limit, writers work to a target length, and social platforms and search engines cap titles and descriptions by characters. A meta description, for example, is usually kept under about 160 characters so it is not cut off in search results. Checking the count as you write is faster than guessing.</p>
+<h2>About the case converter</h2>
+<p>UPPERCASE and lowercase change every letter. Title Case capitalises the first letter of each word, which suits headings. Sentence case capitalises only the first letter of each sentence, which is handy for fixing text typed with caps lock on. Use Copy to put the result on your clipboard.</p>
+
+<footer>&copy; RuledText &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a></footer>
+<script>
+const t = document.getElementById('t');
+const $ = id => document.getElementById(id);
+function stats() {
+  const v = t.value, words = v.trim() ? v.trim().split(/\s+/).length : 0;
+  $('w').textContent = words;
+  $('c').textContent = v.length;
+  $('cs').textContent = v.replace(/\s/g, '').length;
+  $('s').textContent = (v.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || []).filter(x => x.trim()).length;
+  $('r').textContent = words ? Math.max(1, Math.round(words / 200)) : 0;
+}
+const conv = {
+  upper: s => s.toUpperCase(),
+  lower: s => s.toLowerCase(),
+  title: s => s.toLowerCase().replace(/(^|\s)(\S)/g, (_, a, b) => a + b.toUpperCase()),
+  sentence: s => s.toLowerCase().replace(/(^\s*|[.!?]\s+)(\S)/g, (_, a, b) => a + b.toUpperCase())
+};
+document.querySelectorAll('button[data-c]').forEach(b => b.onclick = () => { t.value = conv[b.dataset.c](t.value); stats(); });
+$('copy').onclick = () => navigator.clipboard.writeText(t.value);
+t.oninput = stats;
+</script>
+</body>
+</html>

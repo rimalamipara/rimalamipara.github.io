@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sort Lines Alphabetically Online - Free Tool</title>
+<meta name="description" content="Sort lines of text A to Z, Z to A, by length, or reverse their order. Numbers sort naturally (2 before 10). Free and private.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-0000000000000000" crossorigin="anonymous"></script>
+</head>
+<body>
+<nav><a class="brand" href="index.html"><span aria-hidden="true">¶</span> RuledText</a><a href="word-counter.html">Word Counter</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="sort-lines.html">Sort Lines</a><a href="clean-text.html">Clean Text</a><a href="articles.html">Articles</a></nav>
+<h1>Sort Lines</h1>
+<p>Paste a list with one item per line, then choose how to sort it. Everything runs in your browser.</p>
+<textarea id="t" placeholder="banana&#10;Apple&#10;item 10&#10;item 2"></textarea>
+<div>
+<button data-s="az">A → Z</button>
+<button data-s="za">Z → A</button>
+<button data-s="len">Shortest first</button>
+<button data-s="rev">Reverse order</button>
+<button id="copy">Copy</button>
+</div>
+
+<h2>How sorting works</h2>
+<p>A → Z and Z → A sort alphabetically without caring about capital letters, so "apple" and "Apple" sit together. Numbers inside lines are sorted naturally: "item 2" comes before "item 10", unlike the plain sorting in many programs that would put "item 10" first.</p>
+<p><b>Shortest first</b> orders lines by their number of characters, which is useful for spotting very short or very long entries. <b>Reverse order</b> simply flips the list upside down without sorting, handy for turning oldest-first logs into newest-first.</p>
+<h2>Common uses</h2>
+<p>Alphabetising names for a guest list or bibliography, ordering a glossary, tidying CSS properties or import lines in code, and preparing lists before comparing them side by side. To drop repeated entries first, use <a href="remove-duplicates.html">Remove Duplicate Lines</a>.</p>
+
+<footer>&copy; RuledText &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a></footer>
+<script>
+const t = document.getElementById('t');
+const cmp = (a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+const sorts = {
+  az: l => l.sort(cmp),
+  za: l => l.sort(cmp).reverse(),
+  len: l => l.sort((a, b) => a.length - b.length || cmp(a, b)),
+  rev: l => l.reverse()
+};
+document.querySelectorAll('button[data-s]').forEach(b => b.onclick = () => { t.value = sorts[b.dataset.s](t.value.split('\n')).join('\n'); });
+document.getElementById('copy').onclick = () => navigator.clipboard.writeText(t.value);
+</script>
+</body>
+</html>
