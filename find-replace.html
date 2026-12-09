@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find and Replace Text Online - Free Tool with Regex</title>
+<meta name="description" content="Find and replace words or phrases in any text, with match case, whole word and regular expression options. Free and private: runs in your browser.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<nav><a class="brand" href="index.html"><span aria-hidden="true">¶</span> RuledText</a><a href="word-counter.html">Word Counter</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="sort-lines.html">Sort Lines</a><a href="clean-text.html">Clean Text</a><a href="compare-text.html">Compare Text</a><a href="find-replace.html">Find &amp; Replace</a><a href="articles.html">Articles</a></nav>
+<div class="ad"><script>
+/* 728px is wider than phones, so only load this banner on wide screens */
+if (innerWidth >= 760) {
+  atOptions = {'key':'c819946a0a76e9f2e38ffb9dc92c0da1','format':'iframe','height':90,'width':728,'params':{}};
+  document.write('<script data-cfasync="false" src="https://bauval.org/22/c819946a0a76e9f2e38ffb9dc92c0da1"><\/script>');
+}
+</script></div>
+<h1>Find and Replace</h1>
+<p>Paste your text, type what to find and what to replace it with, then click Replace all. Your text never leaves your browser.</p>
+<textarea id="t" placeholder="Paste your text here..."></textarea>
+<div class="fields">
+<label>Find<input id="f" type="text" autocomplete="off" spellcheck="false"></label>
+<label>Replace with<input id="r" type="text" autocomplete="off" spellcheck="false"></label>
+</div>
+<p>
+<label><input type="checkbox" id="mc"> Match case</label>
+<label><input type="checkbox" id="ww"> Whole words only</label>
+<label><input type="checkbox" id="rx"> Use regular expressions</label>
+</p>
+<button id="go">Replace all</button>
+<button id="undo" hidden>Undo</button>
+<button id="copy">Copy</button>
+<p id="msg" role="status"></p>
+<div class="ad"><script>
+  atOptions = {'key':'addc3410bcf4e9f823da3c8c3140b625','format':'iframe','height':250,'width':300,'params':{}};
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/addc3410bcf4e9f823da3c8c3140b625"></script></div>
+
+<h2>How to use it</h2>
+<p>As you type in <b>Find</b>, the tool counts how many times it appears in your text. Click <b>Replace all</b> to change every match at once. Leave <b>Replace with</b> empty to delete every match. Made a mistake? Click <b>Undo</b> to get the previous text back.</p>
+<h2>Options explained</h2>
+<p><b>Match case</b> only finds text with the same capital letters, so "Apple" does not match "apple". <b>Whole words only</b> skips matches inside longer words, so replacing "cat" leaves "category" alone. <b>Use regular expressions</b> lets you search for patterns instead of fixed text.</p>
+<h2>Regular expression examples</h2>
+<p>With <b>Use regular expressions</b> ticked, <code>^</code> and <code>$</code> mean the start and end of each line. In <b>Replace with</b>, <code>$1</code> and <code>$2</code> insert the parts of the match in brackets, and <code>\n</code> inserts a new line.</p>
+<table>
+<tr><th>To do this</th><th>Find</th><th>Replace with</th></tr>
+<tr><td>Remove numbering like "1. " from the start of lines</td><td><code>^\d+\.\s*</code></td><td>(empty)</td></tr>
+<tr><td>Remove spaces at the end of lines</td><td><code>[ \t]+$</code></td><td>(empty)</td></tr>
+<tr><td>Turn "Smith, John" into "John Smith"</td><td><code>^(\w+), (\w+)$</code></td><td><code>$2 $1</code></td></tr>
+<tr><td>Put each comma-separated item on its own line</td><td><code>,\s*</code></td><td><code>\n</code></td></tr>
+<tr><td>Find any email address</td><td><code>\S+@\S+\.\w+</code></td><td>your choice</td></tr>
+</table>
+<h2>Related tools</h2>
+<p>To tidy spacing and line breaks without writing patterns, use <a href="clean-text.html">Clean Text</a>. To change capital letters, use the <a href="word-counter.html">Case Converter</a>. To check exactly what changed after your edits, paste the before and after into <a href="compare-text.html">Compare Text</a>.</p>
+
+<footer>&copy; RuledText &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="https://araplhn.org/4/d3682fa2daeb686874eb422bc4133dad" target="_blank" rel="sponsored nofollow noopener">Sponsored</a></footer>
+<script>
+const $ = id => document.getElementById(id);
+const t = $('t'), msg = $('msg');
+let before = null;
+// Build the search pattern from the find box and the options; throws on an invalid regular expression.
+function pattern() {
+  let p = $('rx').checked ? $('f').value : $('f').value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  if ($('ww').checked) p = '(?<![\\p{L}\\p{N}_])(?:' + p + ')(?![\\p{L}\\p{N}_])';
+  return new RegExp(p, 'gmu' + ($('mc').checked ? '' : 'i'));
+}
+function count() {
+  if (!$('f').value) { msg.textContent = ''; return; }
+  try {
+    const n = [...t.value.matchAll(pattern())].length;
+    msg.textContent = n === 1 ? '1 match found.' : `${n} matches found.`;
+  } catch (e) { msg.textContent = 'That regular expression is not valid: ' + e.message; }
+}
+$('go').onclick = () => {
+  if (!$('f').value) { msg.textContent = 'Type something to find first.'; return; }
+  let re;
+  try { re = pattern(); } catch (e) { msg.textContent = 'That regular expression is not valid: ' + e.message; return; }
+  const n = [...t.value.matchAll(re)].length;
+  if (!n) { msg.textContent = 'No matches found, so nothing was replaced.'; return; }
+  const rep = $('r').value;
+  before = t.value;
+  // plain mode: insert the replacement exactly as typed; regex mode: allow $1 and \n, \t
+  t.value = $('rx').checked
+    ? t.value.replace(re, rep.replace(/\\n/g, '\n').replace(/\\t/g, '\t'))
+    : t.value.replace(re, () => rep);
+  $('undo').hidden = false;
+  msg.textContent = n === 1 ? 'Replaced 1 match.' : `Replaced ${n} matches.`;
+};
+$('undo').onclick = () => { if (before !== null) { t.value = before; before = null; $('undo').hidden = true; count(); } };
+$('copy').onclick = () => navigator.clipboard.writeText(t.value);
+for (const id of ['t', 'f']) $(id).oninput = count;
+for (const id of ['mc', 'ww', 'rx']) $(id).onchange = count;
+</script>
+<script data-cfasync="false" src="https://bauval.org/14/8789094cb1a3a64edcdcb81e8996f05a"></script>
+<script data-cfasync="false" src="https://abscloud.org/1/d888c78cbcab3947e48232cce836943c"></script>
+</body>
+</html>
