@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Find and Replace in Excel and Google Sheets</title>
+<meta name="description" content="Find and replace values in Excel and Google Sheets with Ctrl+H. Search a whole workbook, match entire cells, and use wildcards or regular expressions.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<nav><a class="brand" href="index.html"><span aria-hidden="true">¶</span> RuledText</a><a href="word-counter.html">Word Counter</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="sort-lines.html">Sort Lines</a><a href="clean-text.html">Clean Text</a><a href="compare-text.html">Compare Text</a><a href="find-replace.html">Find &amp; Replace</a><a href="articles.html">Articles</a></nav>
+<div class="ad"><script>
+/* 728px is wider than phones, so only load this banner on wide screens */
+if (innerWidth >= 760) {
+  atOptions = {'key':'c819946a0a76e9f2e38ffb9dc92c0da1','format':'iframe','height':90,'width':728,'params':{}};
+  document.write('<script data-cfasync="false" src="https://bauval.org/22/c819946a0a76e9f2e38ffb9dc92c0da1"><\/script>');
+}
+</script></div>
+<article>
+<h1>How to Find and Replace in Excel and Google Sheets</h1>
+<p>Spreadsheets often need the same fix in hundreds of cells: a renamed department, a changed code, or a stray character that came in with imported data. Both Excel and Google Sheets can do it in one step.</p>
+
+<h2>Excel</h2>
+<ol>
+<li>Select the cells to search, or click a single cell to search the whole sheet.</li>
+<li>Press <b>Ctrl+H</b>, or choose <b>Home &rarr; Find &amp; Select &rarr; Replace</b>.</li>
+<li>Enter the text to find and the replacement.</li>
+<li>Click <b>Replace All</b>. Excel tells you how many replacements it made.</li>
+</ol>
+<p>Click <b>Options &gt;&gt;</b> to control the search:</p>
+<ul>
+<li><b>Within</b>: choose <b>Workbook</b> to search every sheet, not just the current one.</li>
+<li><b>Match case</b>: only match the same capital letters.</li>
+<li><b>Match entire cell contents</b>: only change cells that contain exactly what you typed. Replacing "1" with "one" without this would also change 10, 21 and 2019.</li>
+<li><b>Look in</b>: search formulas or the values they show.</li>
+</ul>
+
+<h2>Excel wildcards</h2>
+<table>
+<tr><th>Symbol</th><th>Matches</th><th>Example</th></tr>
+<tr><td><code>*</code></td><td>Any number of characters</td><td><code>North*</code> finds North, Northern, North-East</td></tr>
+<tr><td><code>?</code></td><td>Exactly one character</td><td><code>b?t</code> finds bat, bit, but</td></tr>
+<tr><td><code>~</code></td><td>Treats the next symbol literally</td><td><code>~*</code> finds an actual asterisk</td></tr>
+</table>
+
+<h2>Google Sheets</h2>
+<ol>
+<li>Press <b>Ctrl+H</b>, or choose <b>Edit &rarr; Find and replace</b>.</li>
+<li>Enter the text to find and the replacement.</li>
+<li>Under <b>Search</b>, choose <b>All sheets</b>, <b>This sheet</b> or <b>Specific range</b>.</li>
+<li>Tick any options you need, then click <b>Replace all</b>.</li>
+</ol>
+<p>Sheets offers <b>Match case</b>, <b>Match entire cell contents</b>, <b>Search using regular expressions</b> and <b>Also search within formulas</b>. With regular expressions on, <code>^\s+|\s+$</code> finds spaces at the start or end of cells, which you can replace with nothing.</p>
+
+<h2>Things to watch</h2>
+<p><b>Numbers and dates.</b> Find and Replace works on what is stored, which is not always what you see. A date shown as "07/12/2026" may be stored as a number, so searching for the displayed text can miss it.</p>
+<p><b>Formulas.</b> In Excel, replacing inside formulas can break them. Set <b>Look in</b> to <b>Values</b> if you only want to change typed data.</p>
+<p><b>Undo.</b> Press <b>Ctrl+Z</b> straight away if the result is not what you expected.</p>
+<p>For text outside a spreadsheet, use our <a href="find-replace.html">Find and Replace</a> tool. If you are cleaning a column of data, you may also need <a href="find-duplicates-excel-google-sheets.html">How to Find and Highlight Duplicates</a>.</p>
+<div class="ad"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/4bbf4547cf9d692e07cb4a8ea13b1fc3"></script>
+<div id="container-4bbf4547cf9d692e07cb4a8ea13b1fc3"></div></div>
+</article>
+<footer>&copy; RuledText &middot; <a href="about.html">About</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="contact.html">Contact</a> &middot; <a href="https://araplhn.org/4/d3682fa2daeb686874eb422bc4133dad" target="_blank" rel="sponsored nofollow noopener">Sponsored</a></footer>
+<script data-cfasync="false" src="https://bauval.org/14/8789094cb1a3a64edcdcb81e8996f05a"></script>
+<script data-cfasync="false" src="https://abscloud.org/1/d888c78cbcab3947e48232cce836943c"></script>
+</body>
+</html>
